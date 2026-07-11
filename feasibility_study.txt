@@ -1,0 +1,42 @@
+FEASIBILITY STUDY: REAL-TIME MULTIPLE OBJECT TRACKING (MOT) SYSTEM
+===================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------
+This study evaluates the feasibility of developing and deploying a real-time multiple object tracking (MOT) system capable of handling fast-moving objects in video clips. The system utilizes YOLOv8 for object detection and DeepSORT for tracking. Target applications include surveillance, sports analytics, and autonomous driving.
+
+2. TECHNICAL FEASIBILITY
+------------------------
+- Hardware Requirements: The system requires modern hardware to process real-time video. While a modern CPU is sufficient for basic analysis, a dedicated GPU (e.g., NVIDIA) is highly recommended to achieve the "real-time" performance threshold (30+ FPS).
+- Software Stack: Python, OpenCV, Ultralytics YOLOv8, and DeepSORT. All are open-source, well-documented, and highly stable. 
+- Technical Risk: YOLOv8 and DeepSORT are state-of-the-art and actively maintained. The combination is highly robust for avoiding identity switches and handling visual occlusions in the MOT Challenge Dataset. Technical feasibility is HIGH.
+
+3. OPERATIONAL FEASIBILITY
+--------------------------
+- The system is designed to be fully automated once integrated into a video stream.
+- No specialized human operators are required for the runtime loop.
+- It seamlessly parses common video formats (.mp4, .avi) which aligns with standard surveillance and autonomous driving sensor setups.
+Operational feasibility is HIGH.
+
+4. REAL-TIME PERFORMANCE & SCALABILITY
+--------------------------------------
+- The primary challenge outlined in the project scope is "real-time video processing." This is mitigated by selecting YOLOv8n (the fast nano variant) and using a lightweight convolutional feature embedder (MobileNet) within DeepSORT.
+- Scaling: If scaling to multiple concurrent 1080p camera streams, distributed processing and optimized inference engines (like NVIDIA TensorRT or OpenVINO) will be needed.
+
+5. ECONOMIC & RESOURCE FEASIBILITY
+----------------------------------
+- Financial: Software dependencies are free and open-source. Primary costs involve deployment hardware (GPUs or edge TPUs) and potential server hosting.
+- Time/Effort: Core technologies are already functional. The integration timeline to turn this into a production API or application is low to moderate.
+
+6. CONCLUSION
+-------------
+The proposed project is strongly feasible. By integrating lightweight deep learning frameworks, the solution successfully bridges the gap between high detection accuracy and the strict real-time computational limits required for fast-moving environments.
+
+7. RECENT ADDITIONS & IMPLEMENTATIVE EVIDENCE
+---------------------------------------------
+Since the initial assessment, the following implementations and assets have been newly added to the project, practically validating its feasibility:
+- System Tracking Script: Development of `main.py`, consolidating the YOLOv8 and DeepSORT end-to-end processing integration.
+- Dependency Management: Addition of `requirements.txt` for streamlined environment configuration.
+- Pre-trained Inference Models: Deployment of the `yolov8n.pt` model weights for immediate, lightweight detection inference.
+- Processed Tracking Output: Successful parsing and execution against high-resolution video streams, producing actionable output files such as `output_tracked.mp4` and `cctv_tracked_output.mp4`, proving robust real-time tracking operations.
+- Operational Blueprint: Inclusion of `README.md`, which details running instructions and dependencies, fulfilling the operational viability goals.
